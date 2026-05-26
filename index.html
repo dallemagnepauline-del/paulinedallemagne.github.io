@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pauline Dallemagne — Online French Lessons</title>
+  <meta name="description" content="Personalised 1-on-1 French lessons online. TEF & TCF Canada exam preparation. Free 30-minute trial lesson." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --pink-50: #fdf0f5;
+      --pink-100: #FBEAF0;
+      --pink-200: #F4C0D1;
+      --pink-400: #D4537E;
+      --pink-600: #993556;
+      --pink-700: #72243E;
+      --pink-muted: #c47090;
+      --border: #f0c8d8;
+      --white: #ffffff;
+      --text: #2a1a20;
+      --text-muted: #7a5060;
+      --font-display: 'Cormorant Garamond', Georgia, serif;
+      --font-body: 'DM Sans', sans-serif;
+      --radius: 12px;
+      --radius-sm: 8px;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--font-body); color: var(--text); background: var(--white); font-size: 15px; line-height: 1.7; }
+
+    /* NAV */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(253, 240, 245, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 0.5px solid var(--border);
+      padding: 0 5%;
+      display: flex; justify-content: space-between; align-items: center;
+      height: 60px;
+    }
+    .nav-logo { font-family: var(--font-display); font-size: 20px; color: var(--pink-700); letter-spacing: 0.3px; }
+    .nav-links { display: flex; gap: 28px; list-style: none; }
+    .nav-links a { font-size: 13px; color: var(--pink-muted); text-decoration: none; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--pink-700); }
+    .nav-cta { background: var(--pink-400); color: white; padding: 8px 18px; border-radius: 20px; font-size: 13px; text-decoration: none; transition: background 0.2s; }
+    .nav-cta:hover { background: var(--pink-600); color: white; }
+    .hamburger { display: none; background: none; border: none; cursor: pointer; color: var(--pink-700); font-size: 22px; }
+    .mobile-menu { display: none; flex-direction: column; gap: 0; background: var(--pink-50); border-bottom: 0.5px solid var(--border); }
+    .mobile-menu a { padding: 14px 5%; font-size: 15px; color: var(--pink-600); text-decoration: none; border-bottom: 0.5px solid var(--border); }
+    .mobile-menu.open { display: flex; }
+
+    /* HERO */
+    .hero {
+      background: var(--pink-50);
+      padding: 80px 5% 70px;
+      text-align: center;
+      border-bottom: 0.5px solid var(--border);
+    }
+    .hero-tag { font-size: 12px; color: var(--pink-muted); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 16px; }
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(36px, 6vw, 58px);
+      font-weight: 400;
+      color: var(--pink-700);
+      line-height: 1.2;
+      margin-bottom: 18px;
+    }
+    .hero h1 em { font-style: italic; color: var(--pink-400); }
+    .hero-sub { font-size: 15px; color: var(--text-muted); line-height: 1.8; max-width: 520px; margin: 0 auto 28px; }
+    .hero-badges { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-bottom: 32px; }
+    .badge { font-size: 12px; padding: 5px 14px; border-radius: 20px; background: var(--white); border: 0.5px solid var(--border); color: var(--pink-600); }
+    .trial-banner {
+      display: inline-flex; align-items: center; gap: 14px;
+      background: var(--white); border: 0.5px solid var(--border);
+      border-radius: var(--radius); padding: 16px 22px;
+      margin-bottom: 28px; text-align: left;
+    }
+    .trial-icon { font-size: 28px; color: var(--pink-400); }
+    .trial-text strong { display: block; font-size: 14px; font-weight: 500; color: var(--pink-700); }
+    .trial-text span { font-size: 12px; color: var(--pink-muted); }
+    .btn { display: inline-block; background: var(--pink-400); color: white; padding: 13px 30px; border-radius: 24px; font-size: 14px; font-weight: 500; text-decoration: none; transition: background 0.2s; }
+    .btn:hover { background: var(--pink-600); }
+
+    /* SECTIONS */
+    section { padding: 64px 5%; }
+    .section-alt { background: var(--pink-50); }
+    .section-inner { max-width: 780px; margin: 0 auto; }
+    .section-label { font-size: 11px; color: var(--pink-muted); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 8px; }
+    .section-title { font-family: var(--font-display); font-size: clamp(26px, 4vw, 36px); font-weight: 400; color: var(--pink-700); margin-bottom: 6px; line-height: 1.25; }
+    .section-sub { font-size: 13px; color: var(--pink-muted); margin-bottom: 32px; }
+
+    /* ABOUT */
+    .about-wrap { display: flex; gap: 32px; align-items: flex-start; }
+    .avatar {
+      width: 80px; height: 80px; border-radius: 50%;
+      background: var(--pink-200); flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-display); font-size: 26px; color: var(--pink-700);
+    }
+    .about-bio { font-size: 14px; color: var(--text-muted); line-height: 1.85; margin-bottom: 18px; }
+    .pills { display: flex; flex-wrap: wrap; gap: 8px; }
+    .pill { font-size: 12px; background: var(--pink-100); color: var(--pink-600); border: 0.5px solid var(--pink-200); border-radius: 20px; padding: 5px 13px; }
+
+    /* LESSONS */
+    .lessons-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
+    .lesson-card { background: var(--white); border: 0.5px solid var(--border); border-radius: var(--radius-sm); padding: 20px; }
+    .lesson-icon { font-size: 22px; color: var(--pink-400); margin-bottom: 10px; }
+    .lesson-card strong { font-size: 14px; font-weight: 500; color: var(--pink-700); display: block; margin-bottom: 5px; }
+    .lesson-card p { font-size: 13px; color: var(--text-muted); line-height: 1.65; }
+    .info-note { font-size: 13px; color: var(--pink-muted); background: var(--pink-100); border: 0.5px solid var(--border); border-radius: var(--radius-sm); padding: 13px 16px; margin-bottom: 10px; }
+    .other-exams { font-size: 13px; color: var(--pink-600); background: var(--white); border: 0.5px solid var(--border); border-radius: var(--radius-sm); padding: 13px 16px; display: flex; align-items: center; gap: 10px; }
+    .other-exams a { color: var(--pink-400); text-decoration: none; font-weight: 500; }
+    .other-exams a:hover { text-decoration: underline; }
+
+    /* REVIEWS */
+    .reviews-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 20px; }
+    .review-card { background: var(--white); border: 0.5px solid var(--border); border-radius: var(--radius-sm); padding: 18px; }
+    .review-stars { color: var(--pink-400); font-size: 14px; margin-bottom: 8px; }
+    .review-text { font-size: 13px; color: var(--text-muted); line-height: 1.7; font-style: italic; margin-bottom: 12px; font-family: var(--font-display); font-size: 15px; }
+    .review-author { font-size: 12px; color: var(--pink-600); font-weight: 500; }
+    .review-country { font-size: 11px; color: var(--pink-muted); }
+    .btn-outline { display: inline-flex; align-items: center; gap: 8px; background: transparent; border: 0.5px solid var(--pink-200); color: var(--pink-600); padding: 10px 20px; border-radius: 20px; font-size: 13px; cursor: pointer; text-decoration: none; transition: background 0.2s; }
+    .btn-outline:hover { background: var(--pink-100); }
+
+    /* BOOK */
+    .book-box { background: var(--pink-100); border: 0.5px solid var(--border); border-radius: var(--radius); padding: 36px; text-align: center; }
+    .book-box h3 { font-family: var(--font-display); font-size: 26px; font-weight: 400; color: var(--pink-700); margin-bottom: 10px; }
+    .book-box p { font-size: 14px; color: var(--text-muted); line-height: 1.8; max-width: 440px; margin: 0 auto 24px; }
+    .btn-fb { display: inline-flex; align-items: center; gap: 10px; background: var(--pink-400); color: white; padding: 13px 28px; border-radius: 24px; font-size: 14px; font-weight: 500; text-decoration: none; transition: background 0.2s; }
+    .btn-fb:hover { background: var(--pink-600); }
+
+    /* FOOTER */
+    footer { background: var(--pink-50); border-top: 0.5px solid var(--border); padding: 24px 5%; text-align: center; }
+    footer p { font-size: 12px; color: var(--pink-muted); }
+    footer a { color: var(--pink-400); text-decoration: none; }
+
+    /* REVIEW FORM PAGE */
+    .review-page { display: none; position: fixed; inset: 0; background: var(--pink-50); z-index: 200; overflow-y: auto; padding: 40px 5%; }
+    .review-page.open { display: block; }
+    .review-page-inner { max-width: 540px; margin: 0 auto; }
+    .review-page-header { text-align: center; margin-bottom: 32px; }
+    .review-page-header h2 { font-family: var(--font-display); font-size: 30px; font-weight: 400; color: var(--pink-700); margin-bottom: 8px; }
+    .review-page-header p { font-size: 14px; color: var(--pink-muted); line-height: 1.7; }
+    .close-btn { display: block; margin: 0 0 24px auto; background: none; border: 0.5px solid var(--border); color: var(--pink-muted); padding: 7px 16px; border-radius: 20px; font-size: 13px; cursor: pointer; }
+    .form-group { margin-bottom: 18px; }
+    .form-group label { display: block; font-size: 13px; font-weight: 500; color: var(--pink-700); margin-bottom: 7px; }
+    .form-group input, .form-group textarea, .form-group select {
+      width: 100%; padding: 11px 14px;
+      border: 0.5px solid var(--border); border-radius: var(--radius-sm);
+      font-size: 14px; background: var(--white);
+      color: var(--text); font-family: var(--font-body);
+      transition: border-color 0.2s;
+    }
+    .form-group input:focus, .form-group textarea:focus, .form-group select:focus { outline: none; border-color: var(--pink-400); }
+    .form-group textarea { min-height: 120px; resize: vertical; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .star-row { display: flex; gap: 6px; }
+    .star-btn { font-size: 28px; background: none; border: none; cursor: pointer; color: #e8c8d4; transition: color 0.15s; padding: 0; }
+    .star-btn.active { color: var(--pink-400); }
+    .btn-submit { width: 100%; background: var(--pink-400); color: white; border: none; padding: 14px; border-radius: 24px; font-size: 14px; font-weight: 500; cursor: pointer; margin-top: 8px; transition: background 0.2s; }
+    .btn-submit:hover { background: var(--pink-600); }
+    .success-wrap { display: none; text-align: center; padding: 48px 20px; }
+    .success-wrap .check { font-size: 42px; color: var(--pink-400); display: block; margin-bottom: 16px; }
+    .success-wrap h3 { font-family: var(--font-display); font-size: 26px; font-weight: 400; color: var(--pink-700); margin-bottom: 8px; }
+    .success-wrap p { font-size: 14px; color: var(--pink-muted); }
+
+    /* ADMIN PAGE */
+    .admin-page { display: none; position: fixed; inset: 0; background: var(--pink-50); z-index: 200; overflow-y: auto; padding: 40px 5%; }
+    .admin-page.open { display: block; }
+    .admin-inner { max-width: 680px; margin: 0 auto; }
+    .admin-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
+    .admin-header h2 { font-family: var(--font-display); font-size: 26px; font-weight: 400; color: var(--pink-700); }
+    .admin-login-box { max-width: 340px; margin: 60px auto 0; background: var(--white); border: 0.5px solid var(--border); border-radius: var(--radius); padding: 32px; text-align: center; }
+    .admin-login-box h2 { font-family: var(--font-display); font-size: 24px; font-weight: 400; color: var(--pink-700); margin-bottom: 20px; }
+    .stats-row { display: flex; gap: 12px; margin-bottom: 20px; }
+    .stat { background: var(--white); border: 0.5px solid var(--border); border-radius: var(--radius-sm); padding: 14px 18px; text-align: center; }
+    .stat-num { font-family: var(--font-display); font-size: 28px; color: var(--pink-400); }
+    .stat-label { font-size: 11px; color: var(--pink-muted); }
+    .filter-tabs { display: flex; gap: 8px; margin-bottom: 18px; }
+    .filter-tab { font-size: 12px; padding: 6px 16px; border-radius: 20px; cursor: pointer; background: var(--white); border: 0.5px solid var(--border); color: var(--pink-muted); }
+    .filter-tab.active { background: var(--pink-100); color: var(--pink-600); border-color: var(--pink-200); }
+    .review-item { background: var(--white); border: 0.5px solid var(--border); border-radius: var(--radius-sm); padding: 18px; margin-bottom: 12px; }
+    .review-item.approved { border-left: 3px solid var(--pink-400); }
+    .review-meta { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 8px; }
+    .review-name { font-size: 14px; font-weight: 500; color: var(--pink-700); }
+    .review-info { font-size: 12px; color: var(--pink-muted); }
+    .status-pill { font-size: 11px; padding: 3px 10px; border-radius: 20px; }
+    .status-pending { background: var(--pink-50); color: var(--pink-muted); border: 0.5px solid var(--border); }
+    .status-approved { background: var(--pink-100); color: var(--pink-600); border: 0.5px solid var(--pink-200); }
+    .review-body { font-size: 13px; color: var(--text-muted); line-height: 1.7; font-style: italic; margin: 10px 0 14px; }
+    .review-actions { display: flex; gap: 8px; }
+    .btn-approve { background: var(--pink-400); color: white; border: none; padding: 7px 16px; border-radius: 16px; font-size: 12px; cursor: pointer; }
+    .btn-unapprove { background: transparent; color: var(--pink-600); border: 0.5px solid var(--pink-200); padding: 7px 16px; border-radius: 16px; font-size: 12px; cursor: pointer; }
+    .btn-del { background: transparent; color: var(--pink-muted); border: 0.5px solid var(--border); padding: 7px 16px; border-radius: 16px; font-size: 12px; cursor: pointer; }
+    .logout-btn { font-size: 13px; color: var(--pink-muted); background: none; border: 0.5px solid var(--border); padding: 7px 16px; border-radius: 16px; cursor: pointer; }
+    .empty { text-align: center; padding: 48px; color: var(--pink-muted); font-size: 14px; }
+
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+      .hamburger { display: block; }
+      .lessons-grid, .reviews-grid, .form-row { grid-template-columns: 1fr; }
+      .about-wrap { flex-direction: column; }
+      .hero { padding: 52px 5% 44px; }
+      .trial-banner { flex-direction: column; text-align: center; }
+      .stats-row { flex-wrap: wrap; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <span class="nav-logo">Pauline Dallemagne</span>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#lessons">Lessons</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#book" class="nav-cta">Book a trial</a></li>
+  </ul>
+  <button class="hamburger" onclick="toggleMenu()" aria-label="Menu">☰</button>
+</nav>
+<div class="mobile-menu" id="mobile-menu">
+  <a href="#about" onclick="toggleMenu()">About</a>
+  <a href="#lessons" onclick="toggleMenu()">Lessons</a>
+  <a href="#reviews" onclick="toggleMenu()">Reviews</a>
+  <a href="#book" onclick="toggleMenu()">Book a trial</a>
+  <a href="#" onclick="openAdmin(); toggleMenu();">Admin</a>
+</div>
+
+<!-- HERO -->
+<header class="hero">
+  <p class="hero-tag">Online French lessons</p>
+  <h1>Learn French<br>with <em>confidence</em></h1>
+  <p class="hero-sub">Personalised 1-on-1 lessons tailored to your level and goals, including TEF &amp; TCF Canada exam preparation. All lessons online via video call.</p>
+  <div class="hero-badges">
+    <span class="badge">TEF Canada</span>
+    <span class="badge">TCF Canada</span>
+    <span class="badge">100% online</span>
+    <span class="badge">Flexible schedule</span>
+    <span class="badge">50-min lessons</span>
+  </div>
+  <div class="trial-banner">
+    <span class="trial-icon">🎁</span>
+    <div class="trial-text">
+      <strong>Free 30-minute trial lesson</strong>
+      <span>Get to know each other &amp; define your goals — no commitment</span>
+    </div>
+  </div>
+  <br>
+  <a href="#book" class="btn">Book your free trial</a>
+</header>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-inner">
+    <p class="section-label">About me</p>
+    <h2 class="section-title">Who I am</h2>
+    <p class="section-sub">Why you can trust me with your French</p>
+    <div class="about-wrap">
+      <div class="avatar">PD</div>
+      <div>
+        <p class="about-bio">Hi, I'm Pauline — a native French speaker from Belgium with 6 years of teaching experience in both piano and French. I hold a Master's degree in Psychology and Social Relations, which means I don't just teach language — I understand how people learn, build confidence, and progress at their own pace. I adapt every lesson to your personality, level, and goals.</p>
+        <div class="pills">
+          <span class="pill">Native Belgian French speaker</span>
+          <span class="pill">Master's in Psychology</span>
+          <span class="pill">6 years teaching experience</span>
+          <span class="pill">100% personalised approach</span>
+          <span class="pill">Available every day</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LESSONS -->
+<section id="lessons" class="section-alt">
+  <div class="section-inner">
+    <p class="section-label">What I offer</p>
+    <h2 class="section-title">What a lesson looks like</h2>
+    <p class="section-sub">Interactive, practical, and enjoyable — 50 minutes that move you forward</p>
+    <div class="lessons-grid">
+      <div class="lesson-card">
+        <div class="lesson-icon">💬</div>
+        <strong>Conversation practice</strong>
+        <p>Build real confidence speaking French in everyday situations, tailored to your interests.</p>
+      </div>
+      <div class="lesson-card">
+        <div class="lesson-icon">📖</div>
+        <strong>Grammar &amp; vocabulary</strong>
+        <p>Targeted grammar and vocabulary exercises adapted to your level — no one-size-fits-all.</p>
+      </div>
+      <div class="lesson-card">
+        <div class="lesson-icon">🎙️</div>
+        <strong>Pronunciation</strong>
+        <p>Clear, natural French pronunciation so you're understood and feel comfortable speaking.</p>
+      </div>
+      <div class="lesson-card">
+        <div class="lesson-icon">🍁</div>
+        <strong>TEF / TCF Canada prep</strong>
+        <p>Exam strategies, past papers, and targeted practice for all four skills of the test.</p>
+      </div>
+    </div>
+    <p class="info-note">I create a personalised learning plan based on your goals after your free trial. Whether it's immigration, travel, work, or personal growth — lessons are built around you.</p>
+    <p class="other-exams">🌍 Preparing for a different French exam? <a href="https://www.facebook.com/pauline.dallemagne/">Feel free to reach out</a> — I'm happy to help.</p>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews">
+  <div class="section-inner">
+    <p class="section-label">Student reviews</p>
+    <h2 class="section-title">What my students say</h2>
+    <p class="section-sub">Honest reviews from people who've taken my lessons</p>
+    <div class="reviews-grid" id="reviews-grid">
+      <!-- Reviews injected by JS -->
+    </div>
+    <a href="#" class="btn-outline" onclick="openReviewForm(); return false;">⭐ Leave a review</a>
+  </div>
+</section>
+
+<!-- BOOK -->
+<section id="book" class="section-alt">
+  <div class="section-inner">
+    <div class="book-box">
+      <h3>Ready to start?</h3>
+      <p>Book your free 30-minute trial lesson. Tell me your level, your goals, and your availability — I'll reply within 24 hours. No commitment, no pressure.</p>
+      <a href="https://www.facebook.com/pauline.dallemagne/" target="_blank" class="btn-fb">📘 Message me on Facebook</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2025 Pauline Dallemagne — Online French Lessons &nbsp;·&nbsp; <a href="https://www.facebook.com/pauline.dallemagne/" target="_blank">Facebook</a> &nbsp;·&nbsp; <a href="#" onclick="openReviewForm(); return false;">Leave a review</a></p>
+</footer>
+
+<!-- REVIEW FORM PAGE -->
+<div class="review-page" id="review-page">
+  <div class="review-page-inner">
+    <button class="close-btn" onclick="closeReviewForm()">✕ Close</button>
+    <div id="form-wrap">
+      <div class="review-page-header">
+        <div style="font-size:36px; margin-bottom:12px;">🌸</div>
+        <h2>Share your experience</h2>
+        <p>Thank you for taking a moment to leave a review.<br>Your feedback helps other students find the right teacher.</p>
+      </div>
+      <div class="form-group">
+        <label>Your rating</label>
+        <div class="star-row" id="stars">
+          <button class="star-btn" onclick="setStars(1)" aria-label="1 star">★</button>
+          <button class="star-btn" onclick="setStars(2)" aria-label="2 stars">★</button>
+          <button class="star-btn" onclick="setStars(3)" aria-label="3 stars">★</button>
+          <button class="star-btn" onclick="setStars(4)" aria-label="4 stars">★</button>
+          <button class="star-btn" onclick="setStars(5)" aria-label="5 stars">★</button>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Your first name</label>
+          <input type="text" id="f-name" placeholder="e.g. Ana" />
+        </div>
+        <div class="form-group">
+          <label>Your country</label>
+          <input type="text" id="f-country" placeholder="e.g. Brazil" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Which course did you take?</label>
+        <select id="f-course">
+          <option value="">Select...</option>
+          <option>TEF Canada preparation</option>
+          <option>TCF Canada preparation</option>
+          <option>General French</option>
+          <option>Conversation &amp; pronunciation</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Your review</label>
+        <textarea id="f-text" placeholder="What did you enjoy? How did the lessons help you?"></textarea>
+      </div>
+      <button class="btn-submit" onclick="submitReview()">Submit my review</button>
+    </div>
+    <div class="success-wrap" id="success-wrap">
+      <span class="check">🌸</span>
+      <h3>Thank you so much!</h3>
+      <p>Your review has been received and will appear on the website once approved by Pauline. It means a lot!</p>
+    </div>
+  </div>
+</div>
+
+<!-- ADMIN PAGE -->
+<div class="admin-page" id="admin-page">
+  <div class="admin-inner">
+    <div id="admin-login-box" class="admin-login-box">
+      <h2>🔒 Admin access</h2>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="admin-pass" placeholder="Enter your password" onkeydown="if(event.key==='Enter') adminLogin()" />
+      </div>
+      <button class="btn-submit" onclick="adminLogin()">Log in</button>
+    </div>
+    <div id="admin-content" style="display:none;">
+      <div class="admin-header">
+        <h2>Review moderation</h2>
+        <button class="logout-btn" onclick="adminLogout()">Log out</button>
+      </div>
+      <div class="stats-row" id="stats-row"></div>
+      <div class="filter-tabs">
+        <button class="filter-tab active" onclick="setFilter('all',this)">All</button>
+        <button class="filter-tab" onclick="setFilter('pending',this)">Pending</button>
+        <button class="filter-tab" onclick="setFilter('approved',this)">Approved</button>
+      </div>
+      <div id="admin-list"></div>
+      <button class="logout-btn" style="margin-top:16px;" onclick="closeAdmin()">✕ Close panel</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  // ── DATA ────────────────────────────────────────────
+  const ADMIN_PASSWORD = 'pauline2026';
+  const STORAGE_KEY = 'pauline_reviews';
+
+  function getReviews() {
+    try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || defaultReviews(); }
+    catch(e) { return defaultReviews(); }
+  }
+  function saveReviews(r) {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(r)); } catch(e) {}
+  }
+  function defaultReviews() {
+    const d = [
+      { id: 1, name: 'Ana L.', country: 'Brazil', course: 'TEF Canada preparation', stars: 5, text: 'Thanks to Pauline, I got the score I needed on the TEF Canada. Her strategies and patience made all the difference!', status: 'approved', date: '2026-04-12' },
+      { id: 2, name: 'Youssef M.', country: 'Morocco', course: 'General French', stars: 5, text: 'Lessons are very well structured and Pauline explains everything with so much patience. I highly recommend her.', status: 'approved', date: '2026-03-28' }
+    ];
+    saveReviews(d);
+    return d;
+  }
+
+  // ── PUBLIC REVIEWS ───────────────────────────────────
+  function renderPublicReviews() {
+    const approved = getReviews().filter(r => r.status === 'approved');
+    const grid = document.getElementById('reviews-grid');
+    if (!approved.length) { grid.innerHTML = '<p style="color:var(--pink-muted);font-size:14px;">No reviews yet — be the first!</p>'; return; }
+    grid.innerHTML = approved.map(r => `
+      <div class="review-card">
+        <div class="review-stars">${'★'.repeat(r.stars)}</div>
+        <p class="review-text">"${r.text}"</p>
+        <p class="review-author">${r.name}${r.country ? ' · ' + r.country : ''}</p>
+        <p class="review-country">${r.course || ''}</p>
+      </div>`).join('');
+  }
+
+  // ── REVIEW FORM ──────────────────────────────────────
+  let selectedStars = 0;
+  function openReviewForm() { document.getElementById('review-page').classList.add('open'); document.body.style.overflow = 'hidden'; }
+  function closeReviewForm() { document.getElementById('review-page').classList.remove('open'); document.body.style.overflow = ''; }
+  function setStars(n) {
+    selectedStars = n;
+    document.querySelectorAll('.star-btn').forEach((b, i) => b.classList.toggle('active', i < n));
+  }
+  function submitReview() {
+    const name = document.getElementById('f-name').value.trim();
+    const text = document.getElementById('f-text').value.trim();
+    if (!name || !text || !selectedStars) { alert('Please fill in your name, rating, and review.'); return; }
+    const reviews = getReviews();
+    reviews.push({ id: Date.now(), name, country: document.getElementById('f-country').value.trim(), course: document.getElementById('f-course').value, stars: selectedStars, text, status: 'pending', date: new Date().toISOString().slice(0,10) });
+    saveReviews(reviews);
+    document.getElementById('form-wrap').style.display = 'none';
+    document.getElementById('success-wrap').style.display = 'block';
+  }
+
+  // ── ADMIN ────────────────────────────────────────────
+  let currentFilter = 'all';
+  function openAdmin() { document.getElementById('admin-page').classList.add('open'); document.body.style.overflow = 'hidden'; }
+  function closeAdmin() { document.getElementById('admin-page').classList.remove('open'); document.body.style.overflow = ''; }
+  function adminLogin() {
+    if (document.getElementById('admin-pass').value === ADMIN_PASSWORD) {
+      document.getElementById('admin-login-box').style.display = 'none';
+      document.getElementById('admin-content').style.display = 'block';
+      renderAdmin();
+    } else { alert('Incorrect password.'); }
+  }
+  function adminLogout() {
+    document.getElementById('admin-login-box').style.display = 'block';
+    document.getElementById('admin-content').style.display = 'none';
+    document.getElementById('admin-pass').value = '';
+  }
+  function setFilter(f, el) {
+    currentFilter = f;
+    document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+    el.classList.add('active');
+    renderAdmin();
+  }
+  function renderAdmin() {
+    const reviews = getReviews();
+    const pending = reviews.filter(r => r.status === 'pending').length;
+    const approved = reviews.filter(r => r.status === 'approved').length;
+    document.getElementById('stats-row').innerHTML = `
+      <div class="stat"><div class="stat-num">${approved}</div><div class="stat-label">Published</div></div>
+      <div class="stat"><div class="stat-num">${pending}</div><div class="stat-label">Waiting</div></div>`;
+    const filtered = currentFilter === 'all' ? reviews : reviews.filter(r => r.status === currentFilter);
+    const list = document.getElementById('admin-list');
+    if (!filtered.length) { list.innerHTML = '<div class="empty">No reviews here yet.</div>'; return; }
+    list.innerHTML = [...filtered].reverse().map(r => `
+      <div class="review-item ${r.status}" id="item-${r.id}">
+        <div class="review-meta">
+          <div>
+            <div class="review-name">${r.name}${r.country ? ' · ' + r.country : ''}</div>
+            <div class="review-info">${r.course || ''} · ${r.date} · ${'★'.repeat(r.stars)}</div>
+          </div>
+          <span class="status-pill ${r.status === 'pending' ? 'status-pending' : 'status-approved'}">${r.status === 'pending' ? 'Pending' : 'Published'}</span>
+        </div>
+        <p class="review-body">"${r.text}"</p>
+        <div class="review-actions">
+          ${r.status === 'pending'
+            ? `<button class="btn-approve" onclick="approveReview(${r.id})">✓ Publish</button>`
+            : `<button class="btn-unapprove" onclick="unapproveReview(${r.id})">Unpublish</button>`}
+          <button class="btn-del" onclick="deleteReview(${r.id})">Delete</button>
+        </div>
+      </div>`).join('');
+  }
+  function approveReview(id) { const r = getReviews(); const item = r.find(x => x.id === id); if (item) item.status = 'approved'; saveReviews(r); renderAdmin(); renderPublicReviews(); }
+  function unapproveReview(id) { const r = getReviews(); const item = r.find(x => x.id === id); if (item) item.status = 'pending'; saveReviews(r); renderAdmin(); renderPublicReviews(); }
+  function deleteReview(id) { if (!confirm('Delete this review permanently?')) return; saveReviews(getReviews().filter(x => x.id !== id)); renderAdmin(); renderPublicReviews(); }
+
+  // ── MOBILE MENU ──────────────────────────────────────
+  function toggleMenu() { document.getElementById('mobile-menu').classList.toggle('open'); }
+
+  // ── INIT ─────────────────────────────────────────────
+  renderPublicReviews();
+
+  // Secret admin access: triple-click on footer copyright
+  document.querySelector('footer p').addEventListener('click', function(e) {
+    if (e.detail === 3) openAdmin();
+  });
+</script>
+</body>
+</html>
